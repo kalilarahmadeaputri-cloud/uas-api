@@ -22,7 +22,7 @@ DB_NAME=laundry_db
 DB_USER=root
 DB_PASS=
 OMNI_API_KEY=isi_di_server_saja
-OMNI_MODEL=nama_model_diberikan_di_zoom
+OMNI_MODEL=bansos.v1.prodi.mi
 OMNI_URL=https://omni.ib-center.com/v1/chat/completions
 ```
 
