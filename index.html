@@ -5,13 +5,156 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Laundry | Antrean dan Pesanan</title>
   <style>
-    :root{--green:#166534;--line:#e2e8f0;--muted:#64748b}*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a}header{background:var(--green);color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}header h1{font-size:21px;margin:0}.hidden{display:none!important}.login-wrap{min-height:100vh;display:grid;place-items:center}.login{width:min(380px,calc(100% - 32px));background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px}.login h2{margin-top:0}main{max-width:1180px;margin:auto;padding:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}.card,section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}.card strong{display:block;font-size:27px;color:var(--green)}.layout{display:grid;grid-template-columns:330px 1fr;gap:16px}form{display:grid;gap:9px}label{font-weight:650;font-size:14px}input,select,textarea,button{width:100%;padding:9px;border:1px solid #94a3b8;border-radius:6px;font:inherit}textarea{min-height:72px}button{border:0;background:var(--green);color:#fff;font-weight:700;cursor:pointer}button.secondary{background:#475569}.message{min-height:22px}.error{color:#b91c1c}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:8px 5px;vertical-align:top}.actions{display:grid;gap:5px}.customer-list{max-height:260px;overflow:auto;margin-top:8px}.customer-item{padding:8px;border-bottom:1px solid var(--line);cursor:pointer}@media(max-width:780px){.layout{grid-template-columns:1fr}header{padding:12px 16px}.login-wrap{align-items:start;padding-top:60px}}
+    :root {
+      --ink: #17332f;
+      --muted: #6b817d;
+      --green: #13766c;
+      --green-dark: #0e5e56;
+      --mint: #e8f6f1;
+      --line: #e1ebe7;
+      --surface: #fff;
+      --background: #f5f8f6;
+      --pink: #f6e8e4;
+      --shadow: 0 16px 42px rgba(27, 68, 59, .08);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--background); font: 15px/1.55 Inter, "Segoe UI", system-ui, sans-serif; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+    .login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: radial-gradient(circle at 15% 15%, #d7eee5, transparent 34%), var(--background); }
+    .login { width: min(420px, 100%); padding: 34px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
+    .login-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+    .brand-mark { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; color: #fff; background: var(--green); }
+    .brand-name { font-size: 19px; line-height: 1.05; font-weight: 850; letter-spacing: -.5px; }
+    .brand-name span { color: var(--green); }
+    .brand-caption { display: block; margin-top: 5px; color: var(--muted); font-size: 9px; font-weight: 750; letter-spacing: 1.8px; }
+    .login h2 { margin: 0 0 6px; font-size: 26px; letter-spacing: -.7px; }
+    .login-intro { margin: 0 0 22px; color: var(--muted); }
+    .site-topline { min-height: 32px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 5px max(24px, calc((100% - 1240px) / 2)); color: #e9f8f2; background: var(--green-dark); font-size: 11px; }
+    .site-header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 13px max(24px, calc((100% - 1240px) / 2)); border-bottom: 1px solid var(--line); background: rgba(255,255,255,.94); backdrop-filter: blur(12px); }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+    .brand .brand-mark { width: 40px; height: 40px; border-radius: 13px; }
+    .main-nav { display: flex; align-items: center; gap: 25px; }
+    .main-nav a { color: #536d67; font-size: 13px; font-weight: 700; text-decoration: none; }
+    .main-nav a:hover { color: var(--green); }
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .staff-label { color: var(--muted); font-size: 12px; }
+    main { width: min(1240px, calc(100% - 48px)); margin: 0 auto; padding: 26px 0 56px; }
+    .hero { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; min-height: 300px; overflow: hidden; padding: 34px 48px; border: 1px solid #d5eae1; border-radius: 24px; background: linear-gradient(110deg, #e8f7f0 0%, #edf7f3 55%, #f5e9e5 100%); }
+    .hero::after { position: absolute; right: 24%; bottom: -155px; width: 340px; height: 340px; border: 1px solid rgba(19,118,108,.1); border-radius: 50%; content: ""; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 13px; color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+    .eyebrow::before { width: 20px; height: 2px; background: var(--green); content: ""; }
+    .hero h1 { max-width: 550px; margin: 0; color: #173b34; font-family: Georgia, "Times New Roman", serif; font-size: clamp(32px, 4vw, 48px); line-height: 1.08; letter-spacing: -1.5px; }
+    .hero h1 span { color: var(--green); }
+    .hero-copy { max-width: 470px; margin: 14px 0 21px; color: #59736d; font-size: 14px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-art { position: relative; z-index: 1; width: 100%; max-width: 390px; justify-self: end; }
+    .hero-art svg { display: block; width: 100%; height: auto; }
+    .button-link { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 17px; border-radius: 9px; color: #fff; background: var(--green); font-size: 12px; font-weight: 800; text-decoration: none; transition: transform .18s, background .18s; }
+    .button-link:hover { transform: translateY(-1px); background: var(--green-dark); }
+    .button-link.outline { color: var(--green); border: 1px solid #b9d8cd; background: rgba(255,255,255,.78); }
+    .benefit-row { display: grid; grid-template-columns: repeat(3, 1fr); margin: 16px 0 26px; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: 0 7px 22px rgba(27,68,59,.04); }
+    .benefit { display: flex; align-items: center; gap: 12px; padding: 15px 20px; }
+    .benefit + .benefit { border-left: 1px solid var(--line); }
+    .benefit-icon { flex: 0 0 36px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; color: var(--green); background: var(--mint); font-size: 17px; font-weight: 800; }
+    .benefit strong { display: block; font-size: 12px; }
+    .benefit small { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 0 0 13px; }
+    .section-heading h2, .panel h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 22px; letter-spacing: -.35px; }
+    .section-heading p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .section-kicker { color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-bottom: 28px; }
+    .stat-card { display: flex; align-items: center; gap: 14px; min-height: 98px; padding: 17px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: 0 6px 18px rgba(27,68,59,.035); }
+    .stat-icon { flex: 0 0 42px; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; color: var(--green); background: var(--mint); font-size: 19px; }
+    .stat-card:nth-child(2) .stat-icon { color: #a56224; background: #fff2df; }
+    .stat-card:nth-child(3) .stat-icon { color: #5975b2; background: #edf1ff; }
+    .stat-card:nth-child(4) .stat-icon { color: #9c5d89; background: #f8edf5; }
+    .stat-card strong { display: block; color: var(--ink); font-size: 26px; line-height: 1.1; }
+    .stat-card span { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; }
+    .workspace { display: grid; grid-template-columns: minmax(270px, .78fr) minmax(0, 1.22fr); gap: 16px; align-items: start; }
+    .panel { min-width: 0; padding: 21px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); box-shadow: 0 7px 22px rgba(27,68,59,.035); }
+    .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .panel-heading p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+    .panel-icon { flex: 0 0 38px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; color: var(--green); background: var(--mint); font-size: 17px; }
+    form { display: grid; gap: 11px; }
+    label { display: grid; gap: 5px; color: #36534d; font-size: 11px; font-weight: 750; }
+    input, select, textarea { width: 100%; min-width: 0; padding: 10px 11px; border: 1px solid #d7e3de; border-radius: 8px; outline: none; color: var(--ink); background: #fff; font-size: 13px; transition: border-color .15s, box-shadow .15s; }
+    input:focus, select:focus, textarea:focus { border-color: #69a99b; box-shadow: 0 0 0 3px rgba(19,118,108,.1); }
+    textarea { min-height: 74px; resize: vertical; }
+    button { width: 100%; min-height: 40px; padding: 9px 13px; border: 0; border-radius: 8px; color: #fff; background: var(--green); font-weight: 800; transition: background .15s, transform .15s; }
+    button:hover { transform: translateY(-1px); background: var(--green-dark); }
+    button:disabled { cursor: wait; opacity: .7; transform: none; }
+    button.secondary { color: var(--green); border: 1px solid #cfe2da; background: #f0f8f4; }
+    button.secondary:hover { background: #e4f2ec; }
+    .header-actions button { width: auto; min-height: 36px; padding: 7px 14px; }
+    .form-divider { height: 1px; margin: 3px 0; background: var(--line); }
+    .search-wrap { position: relative; margin-top: 14px; }
+    .search-wrap input { padding-left: 37px; background: #fbfdfc; }
+    .search-wrap::before { position: absolute; top: 9px; left: 13px; color: #7b928c; content: "⌕"; font-size: 20px; line-height: 1; }
+    .customer-list { max-height: 300px; overflow: auto; margin-top: 10px; }
+    .customer-item { margin-bottom: 7px; padding: 11px 12px; border: 1px solid #e6eeea; border-radius: 10px; background: #fcfefd; cursor: pointer; transition: border-color .15s, background .15s; }
+    .customer-item:hover { border-color: #b7d9cd; background: #f2faf6; }
+    .customer-item b { color: var(--ink); font-size: 12px; }
+    .customer-item small { color: var(--muted); }
+    .message { min-height: 18px; margin: 0; color: var(--green); font-size: 11px; }
+    .error { color: #bd4d3d; }
+    .queue-panel { margin-top: 18px; padding: 21px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); box-shadow: 0 7px 22px rgba(27,68,59,.035); }
+    .queue-note { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; }
+    .queue-note::before { width: 7px; height: 7px; border-radius: 50%; background: #edaa4d; content: ""; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th { color: #76908a; font-size: 10px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; }
+    th, td { min-width: 82px; padding: 11px 8px; border-bottom: 1px solid #edf2ef; text-align: left; vertical-align: middle; }
+    td { color: #45605a; }
+    td:first-child { color: var(--ink); font-weight: 800; }
+    td select { min-width: 112px; padding: 7px 8px; font-size: 11px; }
+    td button { min-width: 98px; min-height: 32px; padding: 6px 8px; font-size: 10px; }
+    #orders button.secondary { margin-top: 5px; }
+    .login .message { margin-top: 4px; }
+    .login button { min-height: 44px; margin-top: 4px; }
+    .login input { min-height: 43px; }
+    .site-footer { display: flex; justify-content: space-between; gap: 16px; padding: 20px max(24px, calc((100% - 1240px) / 2)); color: #78908a; border-top: 1px solid var(--line); background: #fff; font-size: 10px; }
+    @media (max-width: 900px) {
+      .hero { min-height: 270px; padding: 28px; }
+      .hero-art { max-width: 300px; }
+      .workspace { grid-template-columns: minmax(240px, .85fr) minmax(0, 1.15fr); }
+      .main-nav { gap: 15px; }
+      .benefit { padding: 13px; }
+    }
+    @media (max-width: 680px) {
+      .site-topline { justify-content: center; padding: 6px 14px; text-align: center; }
+      .site-topline span:last-child, .main-nav, .staff-label { display: none; }
+      .site-header { padding: 11px 16px; }
+      main { width: min(100% - 28px, 540px); padding-top: 16px; }
+      .hero { grid-template-columns: 1fr; min-height: 0; padding: 25px 22px 10px; }
+      .hero h1 { max-width: 400px; font-size: 35px; }
+      .hero-copy { font-size: 12px; }
+      .hero-art { width: 70%; max-width: 245px; margin: -4px 0 0 auto; }
+      .benefit-row { grid-template-columns: 1fr; margin-top: 12px; }
+      .benefit { padding: 10px 14px; }
+      .benefit + .benefit { border-top: 1px solid var(--line); border-left: 0; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 20px; }
+      .stat-card { min-height: 82px; gap: 9px; padding: 12px; }
+      .stat-icon { flex-basis: 34px; width: 34px; height: 34px; border-radius: 10px; font-size: 15px; }
+      .stat-card strong { font-size: 22px; }
+      .stat-card span { font-size: 10px; }
+      .workspace { grid-template-columns: 1fr; }
+      .panel, .queue-panel { padding: 16px; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .site-footer { flex-direction: column; padding: 16px; }
+    }
   </style>
 </head>
 <body>
   <div id="login-view" class="login-wrap">
     <form id="login-form" class="login">
-      <h2>Masuk Laundry</h2>
+      <div class="login-brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <div class="brand-name">Rapi<span>Wash</span><small class="brand-caption">LAUNDRY DESK</small></div>
+      </div>
+      <h2>Selamat datang</h2>
+      <p class="login-intro">Masuk untuk mengelola pelanggan dan antrean laundry.</p>
       <label>Nama pengguna<input id="username" autocomplete="username" required></label>
       <label>Kata sandi<input id="password" type="password" autocomplete="current-password" required></label>
       <button type="submit">Masuk</button>
@@ -20,17 +163,81 @@
   </div>
 
   <div id="app-view" class="hidden">
-    <header><h1>Manajemen Laundry</h1><button id="logout" class="secondary" style="width:auto">Keluar</button></header>
-    <main>
-      <div class="grid">
-        <div class="card">Belum dikerjakan<strong id="total">0</strong></div>
-        <div class="card">Diterima<strong id="diterima">0</strong></div>
-        <div class="card">Sedang proses<strong id="diproses">0</strong></div>
-        <div class="card">Siap diambil<strong id="siap">0</strong></div>
+    <div class="site-topline">
+      <span>LAUNDRY LEBIH RAPI, PELANGGAN LEBIH SENANG</span>
+      <span>Operasional harian · Antrean dan pesanan</span>
+    </div>
+    <header class="site-header">
+      <a class="brand" href="#overview" aria-label="RapiWash beranda">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-name">Rapi<span>Wash</span><small class="brand-caption">LAUNDRY DESK</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="#overview">Ringkasan</a>
+        <a href="#customer-section">Pelanggan</a>
+        <a href="#order-section">Pesanan</a>
+        <a href="#queue-section">Antrean</a>
+      </nav>
+      <div class="header-actions">
+        <span class="staff-label">Area karyawan</span>
+        <button id="logout" class="secondary" type="button">Keluar</button>
       </div>
-      <div class="layout">
-        <section>
-          <h2>Pelanggan</h2>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <span class="eyebrow">LAYANAN LAUNDRY ANDALAN</span>
+          <h1 id="hero-title">Cucian rapi,<br><span>hari lebih ringan.</span></h1>
+          <p class="hero-copy">Catat setiap pesanan, kenali kebutuhan pelanggan, dan jaga proses laundry tetap teratur dari diterima hingga siap diambil.</p>
+          <div class="hero-actions">
+            <a class="button-link" href="#order-section">Buat pesanan baru <span aria-hidden="true">→</span></a>
+            <a class="button-link outline" href="#queue-section">Lihat antrean</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 420 270" role="img">
+            <ellipse cx="227" cy="244" rx="164" ry="15" fill="#cfe5db"/>
+            <circle cx="337" cy="58" r="13" fill="#fff" opacity=".8"/>
+            <circle cx="365" cy="91" r="7" fill="#fff" opacity=".75"/>
+            <circle cx="306" cy="32" r="6" fill="#fff" opacity=".8"/>
+            <rect x="81" y="46" width="222" height="185" rx="24" fill="#fff" stroke="#bfded1" stroke-width="4"/>
+            <rect x="99" y="64" width="186" height="26" rx="9" fill="#eaf5ef"/>
+            <circle cx="117" cy="77" r="5" fill="#67aa96"/>
+            <circle cx="137" cy="77" r="5" fill="#b5d8ca"/>
+            <rect x="213" y="71" width="51" height="11" rx="5" fill="#c9e2d7"/>
+            <circle cx="192" cy="155" r="62" fill="#e5f4ed" stroke="#b8daca" stroke-width="7"/>
+            <circle cx="192" cy="155" r="45" fill="#c2e6d7"/>
+            <path d="M153 167c17-34 34-40 49-31 13 8 24 6 35-5v42c-21 26-55 33-84 7z" fill="#fff"/>
+            <path d="M158 177c21-15 41-15 65-1" fill="none" stroke="#7ab5a0" stroke-width="5" stroke-linecap="round"/>
+            <path d="M354 180c-16-23-40-21-46 1-13-15-38-11-40 12-1 18 21 32 48 32s48-12 48-27c0-9-4-15-10-18z" fill="#fff" stroke="#d7e9e0" stroke-width="3"/>
+            <path d="M327 186c-11-8-22-9-31-3M335 194c12-6 22-4 30 4" fill="none" stroke="#98cbb7" stroke-width="4" stroke-linecap="round"/>
+            <path d="M63 122c8-11 20-11 28 0-8 12-20 12-28 0zM324 129c6-9 16-9 22 0-6 9-16 9-22 0z" fill="#f3c7b9"/>
+            <circle cx="70" cy="211" r="5" fill="#eeb5a5"/>
+            <circle cx="319" cy="220" r="4" fill="#eeb5a5"/>
+          </svg>
+        </div>
+      </section>
+
+      <div class="benefit-row" aria-label="Fitur laundry">
+        <div class="benefit"><span class="benefit-icon" aria-hidden="true">↗</span><div><strong>Antrean lebih teratur</strong><small>Paket kilat diprioritaskan otomatis</small></div></div>
+        <div class="benefit"><span class="benefit-icon" aria-hidden="true">♡</span><div><strong>Data pelanggan tersimpan</strong><small>Temukan pelanggan lewat nama atau HP</small></div></div>
+        <div class="benefit"><span class="benefit-icon" aria-hidden="true">✓</span><div><strong>Status mudah dipantau</strong><small>Dari diterima sampai siap diambil</small></div></div>
+      </div>
+
+      <div class="section-heading" id="overview">
+        <div><span class="section-kicker">PANTAU OPERASIONAL</span><h2>Ringkasan pesanan</h2><p>Ikhtisar pekerjaan laundry yang sedang berjalan.</p></div>
+        <a class="button-link outline" href="#queue-section">Buka daftar kerja ↓</a>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><span class="stat-icon" aria-hidden="true">▤</span><div><strong id="total">0</strong><span>Belum dikerjakan</span></div></div>
+        <div class="stat-card"><span class="stat-icon" aria-hidden="true">＋</span><div><strong id="diterima">0</strong><span>Diterima</span></div></div>
+        <div class="stat-card"><span class="stat-icon" aria-hidden="true">◷</span><div><strong id="diproses">0</strong><span>Sedang diproses</span></div></div>
+        <div class="stat-card"><span class="stat-icon" aria-hidden="true">✓</span><div><strong id="siap">0</strong><span>Siap diambil</span></div></div>
+      </div>
+
+      <div class="workspace">
+        <section class="panel" id="customer-section">
+          <div class="panel-heading"><div><span class="section-kicker">DATABASE PELANGGAN</span><h2>Pelanggan</h2><p>Tambah, cari, dan buka riwayat pelanggan.</p></div><span class="panel-icon" aria-hidden="true">♡</span></div>
           <form id="customer-form">
             <label>Nama<input id="customer-name" maxlength="100" required></label>
             <label>Nomor HP<input id="customer-phone" maxlength="20" required></label>
@@ -38,16 +245,17 @@
             <button type="submit">Tambah Pelanggan</button>
             <p id="customer-message" class="message"></p>
           </form>
-          <input id="customer-search" placeholder="Cari nama atau nomor HP">
+          <div class="search-wrap"><input id="customer-search" placeholder="Cari nama atau nomor HP" aria-label="Cari pelanggan berdasarkan nama atau nomor HP"></div>
           <div id="customer-list" class="customer-list"></div>
         </section>
-        <section>
-          <h2>Pesanan Baru</h2>
+        <section class="panel" id="order-section">
+          <div class="panel-heading"><div><span class="section-kicker">CATATAN MASUK BARU</span><h2>Pesanan baru</h2><p>Isi detail cucian dan pilih kategori yang sesuai.</p></div><span class="panel-icon" aria-hidden="true">▤</span></div>
           <form id="order-form">
             <label>Pelanggan<select id="order-customer" required></select></label>
             <label>Berat (kg)<input id="order-weight" type="number" min="0.01" step="0.01" required></label>
             <label>Paket<select id="order-package"><option value="reguler">Reguler</option><option value="kilat">Kilat</option></select></label>
             <label>Catatan cuci<textarea id="order-notes" maxlength="1000"></textarea></label>
+            <div class="form-divider"></div>
             <button type="button" id="ai-button" class="secondary">Klasifikasikan dengan AI</button>
             <label>Kategori<select id="order-category"><option value="biasa">Biasa</option><option value="noda">Noda</option><option value="rawan_luntur">Rawan luntur</option></select></label>
             <label>Saran AI<textarea id="order-suggestion" readonly></textarea></label>
@@ -56,12 +264,12 @@
           </form>
         </section>
       </div>
-      <section style="margin-top:16px">
-        <h2>Daftar Kerja</h2>
-        <p>Kilat paling atas, kemudian urutan waktu masuk. Pesanan diambil atau batal disembunyikan.</p>
-        <div style="overflow-x:auto"><table><thead><tr><th>ID</th><th>Pelanggan</th><th>Berat/Paket</th><th>Kategori</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="orders"></tbody></table></div>
+      <section class="queue-panel" id="queue-section">
+        <div class="section-heading"><div><span class="section-kicker">PROSES HARI INI</span><h2>Daftar kerja</h2><p>Perbarui kategori dan status pesanan dari sini.</p></div><span class="queue-note">Kilat diutamakan · Urut waktu masuk</span></div>
+        <div class="table-scroll"><table><thead><tr><th>ID</th><th>Pelanggan</th><th>Berat/Paket</th><th>Kategori</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="orders"></tbody></table></div>
       </section>
     </main>
+    <footer class="site-footer"><span>RapiWash · Meja kerja laundry</span><span>Kelola pesanan dengan rapi, satu cucian dalam satu waktu.</span></footer>
   </div>
   <script>
     const API="api/index.php";
