@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UAS Praktikum Pemrograman API (PMI 1326)</title>
+<style>
+  :root { --utama: #14467a; --garis: #d5dbe3; --redup: #52606d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 system-ui, "Segoe UI", sans-serif; color: #1f2933; background: #f4f6f9; }
+  main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  header { border-bottom: 3px solid var(--utama); margin-bottom: 1.25rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 .25rem; color: var(--utama); text-wrap: balance; }
+  h2 { font-size: 1.15rem; margin: 0 0 .6rem; color: var(--utama); }
+  section { background: #fff; border: 1px solid var(--garis); border-radius: 8px; padding: 1.1rem 1.2rem; margin-bottom: 1rem; }
+  label { display: block; font-weight: 600; }
+  .petunjuk { color: var(--redup); font-size: .9rem; margin: 0 0 .4rem; }
+  input, button { font: inherit; padding: .5rem .75rem; border-radius: 6px; border: 1px solid #8a94a3; }
+  input { width: 14rem; max-width: 100%; }
+  input:user-invalid { border-color: #b42318; background: #fef3f2; }
+  .galat { display: none; color: #b42318; font-size: .9rem; margin: .35rem 0 0; }
+  input:user-invalid ~ .galat { display: block; }
+  button { background: var(--utama); border-color: var(--utama); color: #fff; cursor: pointer; }
+  #hasil { margin-top: 1.25rem; }
+  audio { width: 100%; margin-top: .6rem; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid var(--garis); vertical-align: top; }
+  td:last-child, th:last-child { text-align: right; white-space: nowrap; }
+  code { background: #eef1f5; padding: 0 .3em; border-radius: 4px; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Ujian Akhir Praktikum Pemrograman API</h1>
+    <p>PMI 1326 · Perorangan · Waktu pengerjaan 150 menit</p>
+  </header>
+
+  <section aria-labelledby="j-soal">
+    <h2 id="j-soal">1. Ambil studi kasus Anda</h2>
+    <form id="form-nim">
+      <label for="nim">NIM</label>
+      <p class="petunjuk" id="petunjuk-nim">Angka saja. Studi kasus ditentukan oleh NIM Anda.</p>
+      <input id="nim" name="nim" inputmode="numeric" pattern="[0-9]{5,15}" required autocomplete="off" aria-describedby="petunjuk-nim">
+      <button type="submit">Tampilkan soal</button>
+      <p class="galat">Galat: isi NIM dengan 5 sampai 15 angka, tanpa spasi.</p>
+    </form>
+    <div id="hasil" hidden>
+      <h2 id="judul-kasus" tabindex="-1"></h2>
+      <p id="info-kasus"></p>
+      <audio id="pemutar" controls preload="metadata" aria-label="Rekaman percakapan studi kasus"></audio>
+    </div>
+  </section>
+
+  <section aria-labelledby="j-tugas">
+    <h2 id="j-tugas">2. Tugas</h2>
+    <p>Rekaman berisi percakapan seorang developer dengan calon pengguna aplikasi. Anda boleh memutarnya berulang kali. Gunakan earphone.</p>
+    <ol>
+      <li>Susun sendiri daftar kebutuhan aplikasi dari percakapan. Perhatikan keputusan <strong>akhir</strong> mereka. Tidak semua yang disebut perlu dibuat.</li>
+      <li>Bangun website sesuai daftar itu, dengan API dan basis data.</li>
+      <li>Pasang fitur AI melalui OmniRoute.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="j-teknis">
+    <h2 id="j-teknis">3. Ketentuan teknis</h2>
+    <ul>
+      <li>PHP dan MySQL.</li>
+      <li>Minimal 5 endpoint API.</li>
+      <li>Endpoint AI: <code>https://omni.ib-center.com/v1/chat/completions</code>. API key dan nama model diberikan di ruang ujian.</li>
+      <li>API key hanya dipakai di kode server. Jangan menaruhnya di JavaScript browser dan jangan ikut dikumpulkan.</li>
+      <li>Keluaran AI diperiksa dulu sebelum disimpan. Jika AI gagal atau lambat, tampilkan pesan dan data tetap bisa diisi manual.</li>
+      <li>Anda boleh memakai AI untuk menulis kode, tetapi harus bisa menjelaskan dan mengubahnya.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="j-kumpul">
+    <h2 id="j-kumpul">4. Yang dikumpulkan</h2>
+    <ul>
+      <li>Daftar kebutuhan susunan sendiri.</li>
+      <li>Kode sumber dan berkas SQL (tanpa API key).</li>
+      <li>Daftar endpoint: metode, alamat, fungsi, contoh permintaan dan jawaban.</li>
+    </ul>
+    <p>Setelah waktu habis ada demonstrasi dan tanya jawab, termasuk satu perubahan kecil yang dikerjakan di tempat.</p>
+  </section>
+
+  <section aria-labelledby="j-nilai">
+    <h2 id="j-nilai">5. Penilaian</h2>
+    <table>
+      <thead><tr><th scope="col">Komponen</th><th scope="col">Nilai</th></tr></thead>
+      <tbody>
+        <tr><td>Ketepatan daftar kebutuhan</td><td>25</td></tr>
+        <tr><td>Endpoint API dan basis data</td><td>30</td></tr>
+        <tr><td>Fitur AI lewat OmniRoute</td><td>20</td></tr>
+        <tr><td>Keamanan dasar (key, login, validasi, penanganan galat)</td><td>10</td></tr>
+        <tr><td>Demonstrasi, tanya jawab, perubahan di tempat</td><td>15</td></tr>
+      </tbody>
+    </table>
+    <p>Lulus: nilai minimal 60 dan minimal 70% kasus uji fungsional berhasil.</p>
+  </section>
+</main>
+<script>
+  // Urutan sama dengan (digit terakhir NIM mod 5). Kasus tanpa audio belum tersedia.
+  const KASUS = [
+    { judul: "Studi Kasus 1: Klinik Hewan", audio: "audio/kasus1.mp3" },
+    { judul: "Studi Kasus 2: Laundry", audio: "audio/kasus2.mp3" },
+    { judul: "Studi Kasus 3: Koperasi Kampus", audio: "audio/kasus3.mp3" },
+    { judul: "Studi Kasus 4: Sewa Alat Camping", audio: "audio/kasus4.mp3" },
+    { judul: "Studi Kasus 5: Katering", audio: "audio/kasus5.mp3" }
+  ];
+  const el = (id) => document.getElementById(id);
+
+  el("form-nim").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nim = el("nim").value.trim();
+    const kasus = KASUS[Number(nim.slice(-1)) % KASUS.length];
+    const pemutar = el("pemutar");
+    pemutar.pause();
+    pemutar.hidden = !kasus.audio;
+    if (kasus.audio) pemutar.src = kasus.audio;
+    el("judul-kasus").textContent = kasus.judul;
+    el("info-kasus").textContent = kasus.audio
+      ? "NIM " + nim + ". Putar rekaman di bawah ini."
+      : "Rekaman untuk kasus ini belum tersedia.";
+    el("hasil").hidden = false;
+    el("judul-kasus").focus();
+  });
+  el("nim").addEventListener("input", () => {
+    el("pemutar").pause();
+    el("hasil").hidden = true;
+  });
+</script>
+</body>
+</html>
