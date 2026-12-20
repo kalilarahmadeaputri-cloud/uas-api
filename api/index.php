@@ -169,7 +169,11 @@ try {
         if (!in_array($status, $allowed, true)) respond(422, ['success'=>false,'message'=>'Status tidak valid']);
         $stmt = $pdo->prepare('UPDATE orders SET status=? WHERE id=?');
         $stmt->execute([$status,(int)$m[1]]);
-        if ($stmt->rowCount() === 0) respond(404, ['success'=>false,'message'=>'Pesanan tidak ditemukan']);
+        if ($stmt->rowCount() === 0) {
+            $exists = $pdo->prepare('SELECT 1 FROM orders WHERE id=?');
+            $exists->execute([(int)$m[1]]);
+            if (!$exists->fetchColumn()) respond(404,['success'=>false,'message'=>'Pesanan tidak ditemukan']);
+        }
         respond(200, ['success'=>true,'data'=>['id'=>(int)$m[1],'status'=>$status]]);
     }
 
@@ -178,7 +182,11 @@ try {
         if (!in_array($category, ['biasa','noda','rawan_luntur'], true)) respond(422, ['success'=>false,'message'=>'Kategori tidak valid']);
         $stmt = $pdo->prepare('UPDATE orders SET category=? WHERE id=?');
         $stmt->execute([$category,(int)$m[1]]);
-        if ($stmt->rowCount() === 0) respond(404, ['success'=>false,'message'=>'Pesanan tidak ditemukan']);
+        if ($stmt->rowCount() === 0) {
+            $exists = $pdo->prepare('SELECT 1 FROM orders WHERE id=?');
+            $exists->execute([(int)$m[1]]);
+            if (!$exists->fetchColumn()) respond(404,['success'=>false,'message'=>'Pesanan tidak ditemukan']);
+        }
         respond(200, ['success'=>true,'data'=>['id'=>(int)$m[1],'category'=>$category]]);
     }
 
