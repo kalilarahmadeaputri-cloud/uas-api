@@ -2,235 +2,121 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aplikasi Laundry</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Laundry | Antrean dan Pesanan</title>
   <style>
-    :root { --primary:#14532d; --muted:#64748b; --line:#e2e8f0; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:#f8fafc; color:#0f172a; }
-    header { background:var(--primary); color:#fff; padding:18px 24px; }
-    header h1 { margin:0; font-size:22px; }
-    main { max-width:1100px; margin:auto; padding:24px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin-bottom:18px; }
-    .card, section { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; }
-    .card strong { display:block; font-size:28px; color:var(--primary); }
-    .layout { display:grid; grid-template-columns:minmax(280px,360px) 1fr; gap:18px; }
-    form { display:grid; gap:10px; }
-    label { font-weight:650; font-size:14px; }
-    input, select, textarea, button { width:100%; padding:9px 10px; border:1px solid #94a3b8; border-radius:6px; font:inherit; }
-    textarea { min-height:70px; resize:vertical; }
-    button { cursor:pointer; background:var(--primary); color:#fff; border:0; font-weight:700; }
-    button.secondary { background:#475569; }
-    .message { min-height:22px; color:#166534; }
-    .error { color:#b91c1c; }
-    table { width:100%; border-collapse:collapse; font-size:14px; }
-    th, td { text-align:left; border-bottom:1px solid var(--line); padding:9px 6px; vertical-align:top; }
-    @media (max-width:760px) { .layout { grid-template-columns:1fr; } header { padding:14px 16px; } main { padding:16px; } }
+    :root{--green:#166534;--line:#e2e8f0;--muted:#64748b}*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a}header{background:var(--green);color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}header h1{font-size:21px;margin:0}.hidden{display:none!important}.login-wrap{min-height:100vh;display:grid;place-items:center}.login{width:min(380px,calc(100% - 32px));background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px}.login h2{margin-top:0}main{max-width:1180px;margin:auto;padding:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}.card,section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}.card strong{display:block;font-size:27px;color:var(--green)}.layout{display:grid;grid-template-columns:330px 1fr;gap:16px}form{display:grid;gap:9px}label{font-weight:650;font-size:14px}input,select,textarea,button{width:100%;padding:9px;border:1px solid #94a3b8;border-radius:6px;font:inherit}textarea{min-height:72px}button{border:0;background:var(--green);color:#fff;font-weight:700;cursor:pointer}button.secondary{background:#475569}.message{min-height:22px}.error{color:#b91c1c}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:8px 5px;vertical-align:top}.actions{display:grid;gap:5px}.customer-list{max-height:260px;overflow:auto;margin-top:8px}.customer-item{padding:8px;border-bottom:1px solid var(--line);cursor:pointer}@media(max-width:780px){.layout{grid-template-columns:1fr}header{padding:12px 16px}.login-wrap{align-items:start;padding-top:60px}}
   </style>
 </head>
 <body>
-  <header><h1>Manajemen Laundry</h1></header>
-  <main>
-    <div class="grid">
-      <div class="card">Total pesanan<strong id="total">0</strong></div>
-      <div class="card">Diterima<strong id="diterima">0</strong></div>
-      <div class="card">Diproses<strong id="diproses">0</strong></div>
-      <div class="card">Siap diambil<strong id="siap">0</strong></div>
-    </div>
-    <div class="layout">
-      <section>
-        <h2>Pesanan Baru</h2>
-        <form id="order-form">
-          <label>Pelanggan
-            <select id="customer_id" required></select>
-          </label>
-          <label>Layanan
-            <select id="service_id" required></select>
-          </label>
-          <label id="amount-label">Berat (kg)
-            <input id="amount" type="number" min="0.01" step="0.01" required>
-          </label>
-          <label>Catatan
-            <textarea id="notes" maxlength="500" placeholder="Contoh: jangan pakai pewangi"></textarea>
-          </label>
-          <button type="button" class="secondary" id="ai-button">Minta saran AI</button>
-          <label>Saran AI
-            <textarea id="ai_suggestion" readonly placeholder="Saran AI akan muncul di sini"></textarea>
-          </label>
-          <button type="submit">Simpan Pesanan</button>
-          <p class="message" id="order-message"></p>
-        </form>
-      </section>
-      <section>
-        <h2>Daftar Pesanan</h2>
-        <label>Filter status
-          <select id="status-filter">
-            <option value="">Semua status</option>
-            <option>diterima</option><option>dicuci</option><option>dikeringkan</option>
-            <option>disetrika</option><option>siap</option><option>diambil</option><option>dibatalkan</option>
-          </select>
-        </label>
-        <div style="overflow-x:auto">
-          <table>
-            <thead><tr><th>ID</th><th>Pelanggan</th><th>Layanan</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead>
-            <tbody id="orders"></tbody>
-          </table>
-        </div>
-      </section>
-    </div>
-  </main>
-  <script>
-    const API = "api/index.php";
-    let services = [];
+  <div id="login-view" class="login-wrap">
+    <form id="login-form" class="login">
+      <h2>Masuk Laundry</h2>
+      <label>Nama pengguna<input id="username" autocomplete="username" required></label>
+      <label>Kata sandi<input id="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Masuk</button>
+      <p id="login-message" class="message"></p>
+    </form>
+  </div>
 
-    async function api(path, options = {}) {
-      const response = await fetch(API + "?route=" + encodeURIComponent(path), {
-        ...options,
-        headers: { "Content-Type": "application/json", ...(options.headers || {}) }
-      });
-      const body = await response.json();
-      if (!response.ok) throw new Error(body.message || "Permintaan gagal");
+  <div id="app-view" class="hidden">
+    <header><h1>Manajemen Laundry</h1><button id="logout" class="secondary" style="width:auto">Keluar</button></header>
+    <main>
+      <div class="grid">
+        <div class="card">Belum dikerjakan<strong id="total">0</strong></div>
+        <div class="card">Diterima<strong id="diterima">0</strong></div>
+        <div class="card">Sedang proses<strong id="diproses">0</strong></div>
+        <div class="card">Siap diambil<strong id="siap">0</strong></div>
+      </div>
+      <div class="layout">
+        <section>
+          <h2>Pelanggan</h2>
+          <form id="customer-form">
+            <label>Nama<input id="customer-name" maxlength="100" required></label>
+            <label>Nomor HP<input id="customer-phone" maxlength="20" required></label>
+            <label>Alamat<textarea id="customer-address" maxlength="255"></textarea></label>
+            <button type="submit">Tambah Pelanggan</button>
+            <p id="customer-message" class="message"></p>
+          </form>
+          <input id="customer-search" placeholder="Cari nama atau nomor HP">
+          <div id="customer-list" class="customer-list"></div>
+        </section>
+        <section>
+          <h2>Pesanan Baru</h2>
+          <form id="order-form">
+            <label>Pelanggan<select id="order-customer" required></select></label>
+            <label>Berat (kg)<input id="order-weight" type="number" min="0.01" step="0.01" required></label>
+            <label>Paket<select id="order-package"><option value="reguler">Reguler</option><option value="kilat">Kilat</option></select></label>
+            <label>Catatan cuci<textarea id="order-notes" maxlength="1000"></textarea></label>
+            <button type="button" id="ai-button" class="secondary">Klasifikasikan dengan AI</button>
+            <label>Kategori<select id="order-category"><option value="biasa">Biasa</option><option value="noda">Noda</option><option value="rawan_luntur">Rawan luntur</option></select></label>
+            <label>Saran AI<textarea id="order-suggestion" readonly></textarea></label>
+            <button type="submit">Simpan Pesanan</button>
+            <p id="order-message" class="message"></p>
+          </form>
+        </section>
+      </div>
+      <section style="margin-top:16px">
+        <h2>Daftar Kerja</h2>
+        <p>Kilat paling atas, kemudian urutan waktu masuk. Pesanan diambil atau batal disembunyikan.</p>
+        <div style="overflow-x:auto"><table><thead><tr><th>ID</th><th>Pelanggan</th><th>Berat/Paket</th><th>Kategori</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="orders"></tbody></table></div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const API="api/index.php";
+    async function api(route,options={}){
+      const response=await fetch(API+(route.includes("?")||route.includes("&")?"?route="+route:"?route="+encodeURIComponent(route)),{...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});
+      const body=await response.json();
+      if(!response.ok)throw new Error(body.message||"Permintaan gagal");
       return body;
     }
-
-    function rupiah(value) {
-      return new Intl.NumberFormat("id-ID", { style:"currency", currency:"IDR", maximumFractionDigits:0 }).format(value);
+    async function ensureLogin(){
+      try{await api("auth/me");showApp()}catch(error){showLogin()}
     }
+    function showLogin(){document.querySelector("#login-view").classList.remove("hidden");document.querySelector("#app-view").classList.add("hidden")}
+    function showApp(){document.querySelector("#login-view").classList.add("hidden");document.querySelector("#app-view").classList.remove("hidden");refresh()}
 
-    async function loadCustomers() {
-      const result = await api("customers");
-      const select = document.querySelector("#customer_id");
-      select.innerHTML = result.data.map(item => `<option value="${item.id}">${item.name} - ${item.phone}</option>`).join("");
-    }
-
-    async function loadServices() {
-      const result = await api("services");
-      services = result.data;
-      document.querySelector("#service_id").innerHTML = services.map(item =>
-        `<option value="${item.id}" data-unit="${item.unit}">${item.name} (${item.unit}) - ${rupiah(item.price)}</option>`
-      ).join("");
-      updateAmountLabel();
-    }
-
-    function updateAmountLabel() {
-      const option = document.querySelector("#service_id").selectedOptions[0];
-      const unit = option?.dataset.unit || "kg";
-      document.querySelector("#amount-label").childNodes[0].nodeValue = unit === "kg" ? "Berat (kg)" : "Jumlah (pasang)";
-      document.querySelector("#amount").step = unit === "kg" ? "0.01" : "1";
-    }
-
-    async function loadOrders() {
-      const status = document.querySelector("#status-filter").value;
-      const url = API + "?route=orders" + (status ? "&status=" + encodeURIComponent(status) : "");
-      const response = await fetch(url);
-      const body = await response.json();
-      if (!response.ok) throw new Error(body.message || "Gagal memuat pesanan");
-      document.querySelector("#orders").innerHTML = body.data.map(order => `
-        <tr>
-          <td>${order.id}</td>
-          <td>${order.customer_name}<br><small>${order.phone}</small></td>
-          <td>${order.service_name}</td>
-          <td>${rupiah(order.total_price)}</td>
-          <td>
-            <select data-status-id="${order.id}">
-              ${["diterima","dicuci","dikeringkan","disetrika","siap","diambil","dibatalkan"].map(s =>
-                `<option${s === order.status ? " selected" : ""}>${s}</option>`).join("")}
-            </select>
-          </td>
-          <td><button type="button" data-update-id="${order.id}">Simpan</button></td>
-        </tr>`).join("");
-    }
-
-    async function loadDashboard() {
-      const result = await api("dashboard");
-      for (const key of ["total","diterima","diproses","siap"]) {
-        document.querySelector("#" + key).textContent = result.data[key] || 0;
-      }
-    }
-
-    async function refresh() {
-      await Promise.all([loadOrders(), loadDashboard()]);
-    }
-
-    document.querySelector("#service_id").addEventListener("change", updateAmountLabel);
-    document.querySelector("#status-filter").addEventListener("change", loadOrders);
-
-    document.querySelector("#ai-button").addEventListener("click", async () => {
-      const button = document.querySelector("#ai-button");
-      const suggestion = document.querySelector("#ai_suggestion");
-      const message = document.querySelector("#order-message");
-      const option = document.querySelector("#service_id").selectedOptions[0];
-      button.disabled = true;
-      message.className = "message";
-      message.textContent = "Meminta saran AI...";
-      suggestion.value = "";
-      try {
-        const result = await api("ai/suggest", {
-          method:"POST",
-          body:JSON.stringify({
-            service: option.textContent,
-            basis: document.querySelector("#amount").value + " " + option.dataset.unit,
-            notes: document.querySelector("#notes").value
-          })
-        });
-        suggestion.value = [
-          "Catatan cuci: " + result.data.catatan_cuci,
-          "Estimasi waktu: " + result.data.estimasi_waktu,
-          "Tips pelanggan: " + result.data.tips_pelanggan
-        ].join("\n");
-        message.textContent = "Saran AI siap diperiksa.";
-      } catch (error) {
-        message.className = "message error";
-        message.textContent = error.message;
-      } finally {
-        button.disabled = false;
-      }
+    document.querySelector("#login-form").addEventListener("submit",async e=>{
+      e.preventDefault();const msg=document.querySelector("#login-message");
+      try{await api("login",{method:"POST",body:JSON.stringify({username:document.querySelector("#username").value,password:document.querySelector("#password").value})});showApp()}catch(error){msg.className="message error";msg.textContent=error.message}
     });
+    document.querySelector("#logout").addEventListener("click",async()=>{await api("logout",{method:"POST"});showLogin()});
 
-    document.querySelector("#order-form").addEventListener("submit", async event => {
-      event.preventDefault();
-      const message = document.querySelector("#order-message");
-      message.className = "message";
-      const option = document.querySelector("#service_id").selectedOptions[0];
-      const amount = Number(document.querySelector("#amount").value);
-      const payload = {
-        customer_id: Number(document.querySelector("#customer_id").value),
-        service_id: Number(document.querySelector("#service_id").value),
-        notes: document.querySelector("#notes").value,
-        ai_suggestion: document.querySelector("#ai_suggestion").value
-      };
-      if (option.dataset.unit === "kg") payload.weight = amount;
-      else payload.quantity = amount;
-      try {
-        const result = await api("orders", { method:"POST", body:JSON.stringify(payload) });
-        message.textContent = result.message + ". Total " + rupiah(result.data.total_price);
-        event.target.reset();
-        document.querySelector("#ai_suggestion").value = "";
-        updateAmountLabel();
-        await refresh();
-      } catch (error) {
-        message.className = "message error";
-        message.textContent = error.message;
-      }
+    async function loadCustomers(search=""){
+      const result=await api("customers"+(search?"&search="+encodeURIComponent(search):""));
+      document.querySelector("#order-customer").innerHTML=result.data.map(c=>`<option value="${c.id}">${c.name} - ${c.phone}</option>`).join("");
+      document.querySelector("#customer-list").innerHTML=result.data.map(c=>`<div class="customer-item" data-id="${c.id}"><b>${c.name}</b><br>${c.phone}<br><small>${c.address||"-"}</small></div>`).join("");
+    }
+    async function refresh(){
+      await Promise.all([loadCustomers(document.querySelector("#customer-search").value),loadOrders(),loadDashboard()]);
+    }
+    document.querySelector("#customer-search").addEventListener("input",e=>loadCustomers(e.target.value));
+    document.querySelector("#customer-form").addEventListener("submit",async e=>{
+      e.preventDefault();const msg=document.querySelector("#customer-message");
+      try{await api("customers",{method:"POST",body:JSON.stringify({name:document.querySelector("#customer-name").value,phone:document.querySelector("#customer-phone").value,address:document.querySelector("#customer-address").value})});msg.textContent="Pelanggan ditambahkan.";e.target.reset();await loadCustomers()}catch(error){msg.className="message error";msg.textContent=error.message}
     });
-
-    document.querySelector("#orders").addEventListener("click", async event => {
-      const button = event.target.closest("[data-update-id]");
-      if (!button) return;
-      const id = button.dataset.updateId;
-      const status = document.querySelector(`[data-status-id="${id}"]`).value;
-      try {
-        await api(`orders/${id}/status`, { method:"PATCH", body:JSON.stringify({ status }) });
-        await refresh();
-      } catch (error) {
-        alert(error.message);
-      }
+    document.querySelector("#customer-list").addEventListener("click",async e=>{
+      const item=e.target.closest("[data-id]");if(!item)return;
+      try{const r=await api("customers/"+item.dataset.id+"/history");const o=r.data.orders;alert(r.data.customer.name+"\nRiwayat:\n"+(o.length?o.map(x=>`${x.created_at}: ${x.package}, ${x.weight}kg, ${x.category}, ${x.status}`).join("\n"):"Belum ada pesanan"))}catch(error){alert(error.message)}
     });
-
-    Promise.all([loadCustomers(), loadServices()]).then(refresh).catch(error => {
-      document.querySelector("#order-message").className = "message error";
-      document.querySelector("#order-message").textContent = error.message;
+    document.querySelector("#ai-button").addEventListener("click",async()=>{
+      const msg=document.querySelector("#order-message");msg.textContent="Meminta klasifikasi AI...";
+      try{const r=await api("ai/classify",{method:"POST",body:JSON.stringify({notes:document.querySelector("#order-notes").value})});document.querySelector("#order-category").value=r.data.category;document.querySelector("#order-suggestion").value=r.data.suggestion;msg.textContent="AI diperiksa. Kategori masih dapat diganti petugas."}catch(error){msg.className="message error";msg.textContent=error.message+" Kategori dapat dipilih sendiri."}
     });
+    document.querySelector("#order-form").addEventListener("submit",async e=>{
+      e.preventDefault();const msg=document.querySelector("#order-message");
+      try{await api("orders",{method:"POST",body:JSON.stringify({customer_id:Number(document.querySelector("#order-customer").value),weight:Number(document.querySelector("#order-weight").value),package:document.querySelector("#order-package").value,notes:document.querySelector("#order-notes").value,category:document.querySelector("#order-category").value,ai_suggestion:document.querySelector("#order-suggestion").value})});msg.textContent="Pesanan berhasil disimpan.";e.target.reset();document.querySelector("#order-category").value="biasa";await refresh()}catch(error){msg.className="message error";msg.textContent=error.message}
+    });
+    async function loadOrders(){
+      const r=await api("orders");document.querySelector("#orders").innerHTML=r.data.map(o=>`<tr><td>${o.id}</td><td><b>${o.customer_name}</b><br>${o.phone}</td><td>${o.weight} kg<br>${o.package}</td><td><select data-category-id="${o.id}">${["biasa","noda","rawan_luntur"].map(c=>`<option ${c===o.category?"selected":""}>${c}</option>`).join("")}</select><button data-category-save="${o.id}" class="secondary">Simpan kategori</button></td><td><select data-status-id="${o.id}">${["diterima","dicuci","disetrika","siap","diambil","batal"].map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select></td><td><button data-status-save="${o.id}">Simpan status</button></td></tr>`).join("");
+    }
+    async function loadDashboard(){const r=await api("dashboard");for(const k of ["total","diterima","diproses","siap"])document.querySelector("#"+k).textContent=r.data[k]||0}
+    document.querySelector("#orders").addEventListener("click",async e=>{
+      const status=e.target.closest("[data-status-save]"),category=e.target.closest("[data-category-save]");
+      try{if(status){const id=status.dataset.statusSave;await api("orders/"+id+"/status",{method:"PATCH",body:JSON.stringify({status:document.querySelector(`[data-status-id="${id}"]`).value})})}if(category){const id=category.dataset.categorySave;await api("orders/"+id+"/category",{method:"PATCH",body:JSON.stringify({category:document.querySelector(`[data-category-id="${id}"]`).value})})}await refresh()}catch(error){alert(error.message)}
+    });
+    ensureLogin();
   </script>
 </body>
 </html>

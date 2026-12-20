@@ -28,6 +28,15 @@ OMNI_URL=https://omni.ib-center.com/v1/chat/completions
 
 Jangan memasukkan API key ke JavaScript atau commit berkas `.env`.
 
+## Akun demo
+
+Gunakan salah satu akun berikut setelah database diimpor:
+
+- `karyawan1` / `laundry123`
+- `karyawan2` / `laundry123`
+- `karyawan3` / `laundry123`
+- `karyawan4` / `laundry123`
+
 ## Berkas utama
 
 - `index.html`: antarmuka laundry

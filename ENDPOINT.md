@@ -4,16 +4,18 @@ Alamat dasar: `/UAS_API_soal/api/index.php?route=...`
 
 | Metode | Alamat | Fungsi |
 |---|---|---|
-| GET | `/api/index.php?route=services` | Menampilkan layanan |
-| POST | `/api/index.php?route=services` | Menambah layanan |
-| GET | `/api/index.php?route=customers&search=budi` | Menampilkan/mencari pelanggan |
+| POST | `/api/index.php?route=login` | Masuk dengan nama pengguna dan kata sandi |
+| POST | `/api/index.php?route=logout` | Keluar |
+| GET | `/api/index.php?route=auth/me` | Mengecek sesi petugas |
+| GET | `/api/index.php?route=customers&search=budi` | Menampilkan atau mencari pelanggan |
 | POST | `/api/index.php?route=customers` | Menambah pelanggan |
-| GET | `/api/index.php?route=orders` | Menampilkan semua pesanan |
-| GET | `/api/index.php?route=orders&status=siap` | Memfilter pesanan |
-| POST | `/api/index.php?route=orders` | Membuat pesanan dan menghitung total |
+| GET | `/api/index.php?route=customers/1/history` | Menampilkan riwayat pelanggan |
+| GET | `/api/index.php?route=orders` | Menampilkan antrean kerja aktif |
+| POST | `/api/index.php?route=orders` | Membuat pesanan |
 | PATCH | `/api/index.php?route=orders/1/status` | Mengubah status pesanan |
-| GET | `/api/index.php?route=dashboard` | Ringkasan dashboard |
-| POST | `/api/index.php?route=ai/suggest` | Meminta saran AI OmniRoute |
+| PATCH | `/api/index.php?route=orders/1/category` | Mengubah kategori AI |
+| GET | `/api/index.php?route=dashboard` | Ringkasan pesanan aktif |
+| POST | `/api/index.php?route=ai/classify` | Mengklasifikasi catatan via OmniRoute |
 
 ## Contoh
 
@@ -36,13 +38,13 @@ Jawaban `201`:
 Permintaan:
 
 ```json
-{"customer_id":1,"service_id":1,"weight":3.5,"notes":"Pisahkan pakaian putih","ai_suggestion":"Gunakan cuci lembut"}
+{"customer_id":1,"weight":3.5,"package":"kilat","notes":"Kemeja putih kena kopi, jangan dicampur","category":"noda","ai_suggestion":"Cuci terpisah dan gunakan penanganan noda lembut"}
 ```
 
 Jawaban `201`:
 
 ```json
-{"success":true,"message":"Pesanan dibuat","data":{"id":1,"total_price":24500}}
+{"success":true,"message":"Pesanan dibuat","data":{"id":1}}
 ```
 
 ### PATCH orders/1/status
@@ -59,12 +61,12 @@ Jawaban `200`:
 {"success":true,"message":"Status diperbarui","data":{"id":1,"status":"siap"}}
 ```
 
-### POST ai/suggest
+### POST ai/classify
 
 Permintaan:
 
 ```json
-{"service":"Cuci Kiloan","basis":"3.5 kg","notes":"Ada saputangan putih"}
+{"notes":"Kemeja putih kena kopi. Ada batik baru yang lunturan, jangan dicampur."}
 ```
 
 Jawaban `200`:
@@ -73,9 +75,8 @@ Jawaban `200`:
 {
   "success":true,
   "data":{
-    "catatan_cuci":"Pisahkan pakaian putih dan gunakan deterjen lembut.",
-    "estimasi_waktu":"Paling lama 2 hari.",
-    "tips_pelanggan":"Simpan struk dan ambil sesuai jadwal."
+    "category":"rawan_luntur",
+    "suggestion":"Pisahkan putih dan batik; gunakan penanganan lembut."
   }
 }
 ```
